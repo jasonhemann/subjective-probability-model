@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subjective Probability Model</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="pane pane-input">
+      <header class="pane-header">
+        <p class="eyebrow">Input</p>
+        <h1>Subjective Probability Model</h1>
+        <p class="lede">
+          Enter one team per line. Use a tab between Column A and Column B.
+          Column B names the first lower-ranked team that Column A is judged at least
+          <em>alpha</em> times more likely to beat.
+        </p>
+      </header>
+
+      <div class="controls">
+        <label class="field">
+          <span>Alpha</span>
+          <input id="alpha-input" type="number" min="1.01" step="0.01" value="2">
+        </label>
+
+        <label class="checkbox">
+          <input id="strict-duplicates" type="checkbox">
+          <span>Disallow duplicate Column B values</span>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="recalculate-button" type="button">Recalculate</button>
+        <button id="load-example-button" type="button" class="secondary">Load deck example</button>
+      </div>
+
+      <label for="source-input" class="input-label">Column A[TAB]Column B</label>
+      <textarea id="source-input" spellcheck="false"></textarea>
+
+      <div class="notes">
+        <p>Rules enforced before calculation:</p>
+        <ul>
+          <li>Column A values must be unique and non-empty.</li>
+          <li>Column B must be blank or match a value already listed in Column A.</li>
+          <li>Column B must point to a lower-ranked team, never the same row or a higher-ranked row.</li>
+          <li>The immediately following row is disallowed in Column B so connectivity is preserved.</li>
+          <li>The final row must leave Column B blank.</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>Validation</h2>
+        <div id="messages"></div>
+      </section>
+    </section>
+
+    <section class="pane pane-results">
+      <header class="pane-header">
+        <p class="eyebrow">Results</p>
+        <h2>Probabilities and Matrices</h2>
+      </header>
+
+      <section id="summary" class="result-card"></section>
+      <section id="parsed-input" class="result-card"></section>
+      <section id="probability-table" class="result-card"></section>
+      <section id="matrix-sections"></section>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
