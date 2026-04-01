@@ -23,15 +23,27 @@ The default page content is the 2016 election example from slides 23 through 29,
 - `model.js`: pure matrix and probability logic
 - `app.js`: DOM wiring and rendering
 
+## Tooling note
+
+This repo is intentionally a static HTML/CSS/JS site, not a Python project.
+I reviewed the Python conventions in `~/Code/verified-experiments` and did not
+add `uv`, `pytest`, `ruff`, `basedpyright`, or Python packaging files here,
+because that would add unnecessary machinery to a repo that does not contain
+Python application code.
+
 ## Local use
 
-Because this is a static site, there is no build step.
+Because this is a static site, there is no build step and no required runtime
+toolchain. Any simple local static file server is fine.
 
-From the repo root:
+One minimal option from the repo root is:
 
 ```bash
 python3 -m http.server 8000
 ```
+
+Python is only being used there as a built-in convenience to serve static
+files; it is not part of the project's implementation.
 
 Then open `http://localhost:8000`.
 
